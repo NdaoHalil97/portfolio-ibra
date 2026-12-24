@@ -36,6 +36,8 @@ const SECTIONS = [
 const PROJETS = [
   {
     titre: 'ÂNIRAM',
+    art: 'aniram',
+    image: null, // ex. '/projets/aniram.png' : une vraie capture d'écran placée dans le dossier public/projets
     sousTitre: 'Boutique en ligne de compléments alimentaires',
     categorie: 'Web',
     tag: 'En ligne',
@@ -53,6 +55,8 @@ const PROJETS = [
   },
   {
     titre: 'Portfolio Ibra Ndao',
+    art: 'portfolio',
+    image: null, // ex. '/projets/portfolio.png' : une vraie capture d'écran placée dans le dossier public/projets
     sousTitre: 'Le site que vous êtes en train de visiter',
     categorie: 'Web',
     tag: 'En ligne',
@@ -69,6 +73,8 @@ const PROJETS = [
   },
   {
     titre: 'OptiCv',
+    art: 'opticv',
+    image: null, // ex. '/projets/opticv.png' : une vraie capture d'écran placée dans le dossier public/projets
     sousTitre: 'API de gestion des utilisateurs · Studio Orfolio',
     categorie: 'Entreprise',
     annee: '2025',
@@ -83,6 +89,8 @@ const PROJETS = [
   },
   {
     titre: 'OrfolioÉquipe',
+    art: 'equipe',
+    image: null, // ex. '/projets/equipe.png' : une vraie capture d'écran placée dans le dossier public/projets
     sousTitre: 'Plateforme RH · Studio Orfolio',
     categorie: 'Entreprise',
     annee: '2025',
@@ -97,6 +105,8 @@ const PROJETS = [
   },
   {
     titre: 'Taxi RAPS',
+    art: 'taxi',
+    image: null, // ex. '/projets/taxi.png' : une vraie capture d'écran placée dans le dossier public/projets
     sousTitre: 'Mobilité urbaine & chatbot de support',
     categorie: 'IA',
     annee: '2025',
@@ -111,6 +121,8 @@ const PROJETS = [
   },
   {
     titre: 'MedSync',
+    art: 'medsync',
+    image: null, // ex. '/projets/medsync.png' : une vraie capture d'écran placée dans le dossier public/projets
     sousTitre: 'Gestion de dossiers médicaux',
     categorie: 'Entreprise',
     annee: '2025',
@@ -125,6 +137,8 @@ const PROJETS = [
   },
   {
     titre: 'Sites e-commerce',
+    art: 'ecommerce',
+    image: null, // ex. '/projets/ecommerce.png' : une vraie capture d'écran placée dans le dossier public/projets
     sousTitre: 'Projets clients · FreewayPulse',
     categorie: 'Web',
     annee: '2025',
@@ -139,6 +153,8 @@ const PROJETS = [
   },
   {
     titre: 'Chatbot IA',
+    art: 'chatbot',
+    image: null, // ex. '/projets/chatbot.png' : une vraie capture d'écran placée dans le dossier public/projets
     sousTitre: 'Agents conversationnels',
     categorie: 'IA',
     annee: '2025',
@@ -427,6 +443,195 @@ function tiltMove(e) {
 }
 function tiltLeave(e) { e.currentTarget.style.transform = ''; }
 
+
+/* ============================================================
+   Illustrations SVG originales, une par projet
+   ============================================================ */
+const W = 'rgba(255,255,255,';
+function Illustration({ kind }) {
+  const common = { viewBox: '0 0 400 240', preserveAspectRatio: 'xMidYMid slice', className: 'absolute inset-0 w-full h-full', 'aria-hidden': true };
+  const line = (x, y, w, o = 0.45, h = 6) => <rect x={x} y={y} width={w} height={h} rx={h / 2} fill={`${W}${o})`} />;
+  switch (kind) {
+    case 'aniram':
+      return (
+        <svg {...common}>
+          <circle cx="90" cy="200" r="120" fill={`${W}.08)`} />
+          {/* pots de compléments */}
+          <g>
+            <rect x="46" y="86" width="58" height="104" rx="12" fill={`${W}.95)`} />
+            <rect x="52" y="72" width="46" height="18" rx="6" fill="#064e3b" />
+            <rect x="46" y="116" width="58" height="34" fill="#10b981" />
+            <path d="M75 122c-9 3-9 16 0 22 9-6 9-19 0-22z" fill="#fff" />
+            {line(56, 160, 38, 0.35, 5)}
+          </g>
+          <g>
+            <rect x="116" y="112" width="48" height="78" rx="10" fill={`${W}.85)`} />
+            <rect x="121" y="100" width="38" height="16" rx="5" fill="#0e7490" />
+            <rect x="116" y="136" width="48" height="26" fill="#22d3ee" />
+            {line(124, 170, 32, 0.35, 5)}
+          </g>
+          {/* téléphone boutique */}
+          <rect x="214" y="26" width="132" height="196" rx="22" fill={`${W}.2)`} stroke={`${W}.7)`} strokeWidth="2" />
+          <rect x="226" y="42" width="108" height="22" rx="8" fill={`${W}.55)`} />
+          <rect x="226" y="72" width="50" height="62" rx="10" fill={`${W}.8)`} /><rect x="284" y="72" width="50" height="62" rx="10" fill={`${W}.5)`} />
+          {line(230, 142, 36, 0.7)}{line(288, 142, 30, 0.45)}
+          {line(230, 154, 24, 0.4, 5)}{line(288, 154, 20, 0.3, 5)}
+          <rect x="226" y="176" width="108" height="30" rx="15" fill="#22c55e" />
+          {line(250, 188, 60, 0.95, 6)}
+          {/* bulle WhatsApp */}
+          <g transform="translate(320 36)">
+            <path d="M0 0h54a14 14 0 0 1 14 14v22a14 14 0 0 1-14 14H26l-14 12V50H0z" fill="#fff" />
+            <circle cx="22" cy="25" r="4" fill="#22c55e" /><circle cx="34" cy="25" r="4" fill="#22c55e" /><circle cx="46" cy="25" r="4" fill="#22c55e" />
+          </g>
+        </svg>
+      );
+    case 'portfolio':
+      return (
+        <svg {...common}>
+          <circle cx="330" cy="40" r="110" fill={`${W}.08)`} />
+          <rect x="40" y="40" width="250" height="168" rx="14" fill="#0f0f24" stroke={`${W}.55)`} strokeWidth="2" />
+          <rect x="40" y="40" width="250" height="26" rx="14" fill={`${W}.12)`} />
+          <circle cx="58" cy="53" r="4" fill="#f87171" /><circle cx="72" cy="53" r="4" fill="#fbbf24" /><circle cx="86" cy="53" r="4" fill="#4ade80" />
+          {[['#c4b5fd', 58, 80, 70], ['#67e8f9', 74, 98, 110], ['#86efac', 74, 114, 90], ['#fcd34d', 74, 130, 130], ['#f9a8d4', 58, 146, 60], ['#67e8f9', 74, 162, 100], ['#c4b5fd', 58, 178, 50]].map(([c, x, y, w], i) => (
+            <rect key={i} x={x} y={y} width={w} height="7" rx="3.5" fill={c} opacity=".9" />
+          ))}
+          {/* carte profil */}
+          <rect x="250" y="110" width="120" height="104" rx="16" fill="#fff" />
+          <circle cx="310" cy="142" r="20" fill="#7c3aed" /><text x="310" y="148" textAnchor="middle" fontSize="16" fontWeight="700" fill="#fff" fontFamily="sans-serif">IN</text>
+          <rect x="274" y="172" width="72" height="8" rx="4" fill="#1e1b4b" /><rect x="284" y="188" width="52" height="6" rx="3" fill="#a5b4fc" />
+          {/* soleil / lune */}
+          <circle cx="352" cy="64" r="22" fill={`${W}.9)`} />
+          <path d="M360 52a16 16 0 1 0 0 24 13 13 0 0 1 0-24z" fill="#7c3aed" opacity=".9" transform="translate(-8 0)" />
+        </svg>
+      );
+    case 'opticv':
+      return (
+        <svg {...common}>
+          <circle cx="60" cy="200" r="110" fill={`${W}.08)`} />
+          <g transform="rotate(-6 150 120)">
+            <rect x="70" y="26" width="170" height="204" rx="14" fill="#fff" />
+            <circle cx="108" cy="68" r="20" fill="#2563eb" /><rect x="136" y="56" width="80" height="9" rx="4.5" fill="#1e3a8a" /><rect x="136" y="74" width="54" height="6" rx="3" fill="#93c5fd" />
+            {[100, 120, 140, 160, 180, 200].map((y, i) => <rect key={y} x="90" y={y} width={i % 3 === 2 ? 90 : 130} height="6" rx="3" fill="#cbd5e1" />)}
+          </g>
+          {/* carte + pin */}
+          <rect x="236" y="70" width="140" height="118" rx="16" fill={`${W}.25)`} stroke={`${W}.7)`} strokeWidth="2" />
+          <path d="M236 150l40-28 30 20 40-34 30 22" fill="none" stroke={`${W}.7)`} strokeWidth="3" />
+          <g transform="translate(290 78)"><path d="M20 0C9 0 0 9 0 20c0 15 20 34 20 34s20-19 20-34C40 9 31 0 20 0z" fill="#fff" /><circle cx="20" cy="20" r="8" fill="#0d9488" /></g>
+          {/* validation */}
+          <circle cx="240" cy="40" r="22" fill="#fff" /><path d="M230 40l7 8 14-16" fill="none" stroke="#0d9488" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case 'equipe':
+      return (
+        <svg {...common}>
+          <circle cx="340" cy="210" r="120" fill={`${W}.08)`} />
+          <path d="M200 84v36M120 120h160M120 120v34M200 120v34M280 120v34" stroke={`${W}.6)`} strokeWidth="3" fill="none" />
+          <g>
+            <rect x="150" y="34" width="100" height="50" rx="14" fill="#fff" /><circle cx="178" cy="59" r="13" fill="#9333ea" />{line(198, 51, 40, 0.0, 7)}<rect x="198" y="51" width="40" height="7" rx="3.5" fill="#3b0764" /><rect x="198" y="64" width="28" height="6" rx="3" fill="#c4b5fd" />
+          </g>
+          {[[70, '#e11d48'], [150, '#9333ea'], [230, '#2563eb']].map(([x, c], i) => (
+            <g key={i}>
+              <rect x={x} y="154" width="100" height="62" rx="14" fill={`${W}.92)`} />
+              <circle cx={x + 26} cy="178" r="12" fill={c} />
+              <rect x={x + 46} y="170" width="40" height="7" rx="3.5" fill="#3b0764" /><rect x={x + 46} y="183" width="28" height="6" rx="3" fill="#cbd5e1" />
+              <rect x={x + 14} y="200" width="72" height="6" rx="3" fill={`${c}`} opacity=".35" />
+            </g>
+          ))}
+          <g transform="translate(320 40)"><rect width="62" height="62" rx="14" fill={`${W}.25)`} stroke={`${W}.7)`} strokeWidth="2" /><circle cx="31" cy="31" r="15" fill="none" stroke="#fff" strokeWidth="4" /><path d="M31 21v10l7 5" stroke="#fff" strokeWidth="4" strokeLinecap="round" fill="none" /></g>
+        </svg>
+      );
+    case 'taxi':
+      return (
+        <svg {...common}>
+          <g stroke={`${W}.25)`} strokeWidth="2">{[40, 100, 160, 220].map((y) => <path key={y} d={`M0 ${y}H400`} />)}{[60, 140, 220, 300, 380].map((x) => <path key={x} d={`M${x} 0V240`} />)}</g>
+          <path d="M40 200C120 200 110 120 190 120S270 60 350 52" fill="none" stroke="#fff" strokeWidth="5" strokeDasharray="2 12" strokeLinecap="round" />
+          <g transform="translate(332 16)"><path d="M18 0C8 0 0 8 0 18c0 14 18 32 18 32s18-18 18-32C36 8 28 0 18 0z" fill="#fff" /><circle cx="18" cy="18" r="7" fill="#dc2626" /></g>
+          {/* voiture */}
+          <g transform="translate(60 128)">
+            <path d="M0 52c0-14 6-22 16-26l18-18c4-4 8-6 14-6h46c6 0 10 2 14 6l16 16c14 3 22 10 22 26v8H0z" fill="#fde047" />
+            <path d="M42 18h26v22H30zM74 18h22l16 22H74z" fill="#1e293b" opacity=".85" />
+            <rect x="60" y="2" width="30" height="9" rx="3" fill="#fff" /><text x="75" y="9.5" textAnchor="middle" fontSize="7" fontWeight="700" fill="#b45309" fontFamily="sans-serif">TAXI</text>
+            <circle cx="34" cy="62" r="14" fill="#1e293b" /><circle cx="34" cy="62" r="6" fill="#cbd5e1" /><circle cx="116" cy="62" r="14" fill="#1e293b" /><circle cx="116" cy="62" r="6" fill="#cbd5e1" />
+          </g>
+          {/* chatbot */}
+          <g transform="translate(228 138)">
+            <path d="M0 0h120a14 14 0 0 1 14 14v36a14 14 0 0 1-14 14H40l-18 16V64H14A14 14 0 0 1 0 50z" fill="#fff" />
+            <circle cx="38" cy="32" r="6" fill="#d97706" /><circle cx="62" cy="32" r="6" fill="#d97706" /><circle cx="86" cy="32" r="6" fill="#d97706" />
+          </g>
+        </svg>
+      );
+    case 'medsync':
+      return (
+        <svg {...common}>
+          <circle cx="330" cy="40" r="110" fill={`${W}.08)`} />
+          <rect x="60" y="28" width="170" height="196" rx="16" fill="#fff" />
+          <rect x="116" y="18" width="58" height="22" rx="8" fill="#0f766e" />
+          <rect x="84" y="62" width="48" height="48" rx="12" fill="#dcfce7" /><path d="M108 74v24M96 86h24" stroke="#16a34a" strokeWidth="7" strokeLinecap="round" />
+          <rect x="144" y="70" width="64" height="8" rx="4" fill="#134e4a" /><rect x="144" y="88" width="46" height="6" rx="3" fill="#99f6e4" />
+          <path d="M76 160h26l10-28 18 52 14-36 10 12h26" fill="none" stroke="#0891b2" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+          <rect x="84" y="198" width="124" height="8" rx="4" fill="#e2e8f0" />
+          {/* calendrier */}
+          <rect x="252" y="64" width="126" height="130" rx="16" fill={`${W}.25)`} stroke={`${W}.7)`} strokeWidth="2" />
+          <rect x="252" y="64" width="126" height="28" rx="16" fill={`${W}.9)`} />
+          {Array.from({ length: 12 }).map((_, i) => <circle key={i} cx={274 + (i % 4) * 30} cy={116 + Math.floor(i / 4) * 26} r="8" fill={i === 6 ? '#fff' : `${W}.35)`} />)}
+          <path d="M344 142l-8 8-5-5" stroke="#16a34a" strokeWidth="3" fill="none" strokeLinecap="round" transform="translate(-35 3)" />
+          {/* cadenas */}
+          <g transform="translate(330 170)"><rect y="16" width="44" height="34" rx="9" fill="#fff" /><path d="M10 16v-6a12 12 0 0 1 24 0v6" fill="none" stroke="#fff" strokeWidth="5" /><circle cx="22" cy="33" r="5" fill="#0f766e" /></g>
+        </svg>
+      );
+    case 'ecommerce':
+      return (
+        <svg {...common}>
+          <circle cx="70" cy="40" r="110" fill={`${W}.08)`} />
+          {[[40, '#fff'], [140, `${W}.85)`], [240, `${W}.65)`]].map(([x, f], i) => (
+            <g key={i}>
+              <rect x={x} y="44" width="96" height="140" rx="14" fill={f} />
+              <rect x={x + 10} y="54" width="76" height="68" rx="10" fill={['#c7d2fe', '#fbcfe8', '#ddd6fe'][i]} />
+              <circle cx={x + 48} cy="88" r="16" fill={['#4f46e5', '#db2777', '#7c3aed'][i]} opacity=".85" />
+              <rect x={x + 10} y="134" width="60" height="7" rx="3.5" fill="#312e81" /><rect x={x + 10} y="150" width="36" height="6" rx="3" fill="#a5b4fc" />
+              <rect x={x + 54} y="158" width="32" height="18" rx="9" fill="#4f46e5" />
+            </g>
+          ))}
+          {/* panier */}
+          <g transform="translate(300 150)">
+            <circle cx="40" cy="30" r="54" fill="#fff" />
+            <path d="M16 18h10l8 30h30l8-22H30" fill="none" stroke="#4f46e5" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="38" cy="58" r="5" fill="#4f46e5" /><circle cx="62" cy="58" r="5" fill="#4f46e5" />
+            <circle cx="74" cy="4" r="14" fill="#db2777" /><text x="74" y="9" textAnchor="middle" fontSize="14" fontWeight="700" fill="#fff" fontFamily="sans-serif">3</text>
+          </g>
+          <g transform="translate(300 28)"><rect width="76" height="34" rx="17" fill={`${W}.25)`} stroke={`${W}.7)`} strokeWidth="2" /><text x="38" y="23" textAnchor="middle" fontSize="15" fontWeight="700" fill="#fff" fontFamily="sans-serif">$ 49</text></g>
+        </svg>
+      );
+    case 'chatbot':
+      return (
+        <svg {...common}>
+          <circle cx="330" cy="200" r="120" fill={`${W}.08)`} />
+          {/* robot */}
+          <g transform="translate(52 44)">
+            <rect x="46" y="-12" width="6" height="22" rx="3" fill="#fff" /><circle cx="49" cy="-14" r="8" fill="#fde047" />
+            <rect y="10" width="98" height="82" rx="24" fill="#fff" />
+            <circle cx="32" cy="46" r="11" fill="#4f46e5" /><circle cx="66" cy="46" r="11" fill="#4f46e5" /><circle cx="35" cy="43" r="3.5" fill="#fff" /><circle cx="69" cy="43" r="3.5" fill="#fff" />
+            <rect x="30" y="68" width="38" height="8" rx="4" fill="#06b6d4" />
+            <rect x="-10" y="38" width="10" height="26" rx="5" fill={`${W}.8)`} /><rect x="98" y="38" width="10" height="26" rx="5" fill={`${W}.8)`} />
+            <rect x="14" y="98" width="70" height="40" rx="14" fill={`${W}.5)`} />
+          </g>
+          {/* bulles */}
+          <g>
+            <rect x="188" y="34" width="170" height="44" rx="16" fill={`${W}.95)`} />{line(204, 50, 110, 0.0, 7)}<rect x="204" y="50" width="110" height="7" rx="3.5" fill="#312e81" /><rect x="204" y="63" width="70" height="6" rx="3" fill="#a5b4fc" />
+            <rect x="214" y="92" width="150" height="38" rx="16" fill="#4f46e5" stroke={`${W}.6)`} strokeWidth="2" /><rect x="230" y="107" width="100" height="7" rx="3.5" fill="#fff" />
+            <rect x="188" y="144" width="130" height="44" rx="16" fill={`${W}.95)`} /><rect x="204" y="160" width="84" height="7" rx="3.5" fill="#312e81" /><rect x="204" y="173" width="52" height="6" rx="3" fill="#a5b4fc" />
+            <g transform="translate(330 150)"><rect width="50" height="30" rx="15" fill={`${W}.25)`} /><circle cx="14" cy="15" r="4" fill="#fff" /><circle cx="25" cy="15" r="4" fill="#fff" /><circle cx="36" cy="15" r="4" fill="#fff" /></g>
+          </g>
+          {/* circuit */}
+          <g stroke={`${W}.45)`} strokeWidth="2" fill="none"><path d="M376 200h-26l-14 14M376 220h-60" /></g>
+          <circle cx="336" cy="214" r="4" fill="#fff" /><circle cx="316" cy="220" r="4" fill="#fff" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
+
 /* ============================================================
    Application
    ============================================================ */
@@ -662,7 +867,6 @@ export default function Portfolio() {
   };
 
   const projetsFiltres = PROJETS.filter((p) => filtre === 'Tous' || p.categorie === filtre);
-  const SelIcon = selected?.icon;
 
   return (
     <div ref={rootRef} data-theme={theme === 'auto' ? undefined : theme} className="pf-root min-h-[100dvh] relative overflow-x-clip">
@@ -921,7 +1125,6 @@ export default function Portfolio() {
 
             <div className="grid sm:grid-cols-2 gap-5 md:gap-6">
               {projetsFiltres.map((p, i) => {
-                const Icon = p.icon;
                 return (
                   <Reveal key={p.titre} delay={(i % 2) * 90} className={p.vedette && filtre === 'Tous' ? 'sm:col-span-2' : ''}>
                     <article
@@ -932,15 +1135,12 @@ export default function Portfolio() {
                       onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelected(p); } }}
                       tabIndex={0} role="button" aria-label={`Voir le détail du projet ${p.titre}`}
                     >
-                      <div className={`relative overflow-hidden shrink-0 ${p.vedette && filtre === 'Tous' ? 'h-44 md:h-auto md:w-[42%]' : 'h-40 sm:h-44'}`} style={{ background: `linear-gradient(135deg, ${p.from}, ${p.to})` }}>
+                      <div className={`relative overflow-hidden shrink-0 ${p.vedette && filtre === 'Tous' ? 'h-52 md:h-auto md:min-h-[300px] md:w-[46%]' : 'h-56'}`} style={{ background: `linear-gradient(135deg, ${p.from}, ${p.to})` }}>
                         <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,.85) 1px, transparent 0)', backgroundSize: '18px 18px' }} />
-                        <div className="absolute right-5 top-14 w-32 sm:w-40 rounded-lg p-2.5 space-y-1.5 group-hover:-translate-y-1 transition-transform" style={{ background: 'rgba(255,255,255,.2)', border: '1px solid rgba(255,255,255,.35)', backdropFilter: 'blur(4px)' }} aria-hidden="true">
-                          <div className="h-2 w-2/3 rounded bg-white/70" /><div className="h-1.5 w-full rounded bg-white/40" /><div className="h-1.5 w-5/6 rounded bg-white/40" />
-                          <div className="flex gap-1.5 pt-1"><div className="h-5 w-10 rounded bg-white/60" /><div className="h-5 w-10 rounded bg-white/30" /></div>
-                        </div>
-                        <div className="absolute -right-6 -bottom-8 opacity-25 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-500" aria-hidden="true"><Icon className="w-40 h-40 text-white" strokeWidth={1} /></div>
+                        {p.image
+                          ? <img src={p.image} alt={`Aperçu du projet ${p.titre}`} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" />
+                          : <div className="absolute inset-0 group-hover:scale-105 transition-transform duration-700"><Illustration kind={p.art} /></div>}
                         <div className="absolute left-5 top-5 flex items-center gap-1.5" aria-hidden="true"><span className="w-2.5 h-2.5 rounded-full bg-white/70" /><span className="w-2.5 h-2.5 rounded-full bg-white/50" /><span className="w-2.5 h-2.5 rounded-full bg-white/30" /></div>
-                        <div className="absolute left-5 bottom-5 w-14 h-14 rounded-2xl flex items-center justify-center" style={{ background: 'rgba(0,0,0,.28)', border: '1px solid rgba(255,255,255,.3)', backdropFilter: 'blur(6px)' }}><Icon className="w-7 h-7 text-white" /></div>
                         <div className="absolute right-4 top-4 flex gap-2">
                           {p.tag && <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-white text-slate-900">{p.tag}</span>}
                           <span className="px-2.5 py-1 rounded-full text-xs text-white" style={{ background: 'rgba(0,0,0,.35)', border: '1px solid rgba(255,255,255,.25)' }}>{p.annee}</span>
@@ -1103,10 +1303,11 @@ export default function Portfolio() {
         <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-6 pf-fade" role="dialog" aria-modal="true" aria-label={`Détail du projet ${selected.titre}`}>
           <button className="absolute inset-0 w-full h-full cursor-default" style={{ background: 'rgba(8,8,24,.6)', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)' }} onClick={() => setSelected(null)} aria-label="Fermer" tabIndex={-1} />
           <div className="pf-pop relative w-full sm:max-w-2xl max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl" style={{ background: 'var(--bg-soft)', border: '1px solid var(--line)', boxShadow: 'var(--shadow)', paddingBottom: 'env(safe-area-inset-bottom)' }}>
-            <div className="relative h-36 sm:h-44" style={{ background: `linear-gradient(135deg, ${selected.from}, ${selected.to})` }}>
+            <div className="relative h-44 sm:h-56" style={{ background: `linear-gradient(135deg, ${selected.from}, ${selected.to})` }}>
               <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,.85) 1px, transparent 0)', backgroundSize: '18px 18px' }} />
-              <SelIcon className="absolute -right-4 -bottom-6 w-44 h-44 text-white opacity-25" strokeWidth={1} />
-              <div className="absolute left-6 bottom-5 w-14 h-14 rounded-2xl flex items-center justify-center" style={{ background: 'rgba(0,0,0,.28)', border: '1px solid rgba(255,255,255,.3)' }}><SelIcon className="w-7 h-7 text-white" /></div>
+              {selected.image
+                ? <img src={selected.image} alt={`Aperçu du projet ${selected.titre}`} className="absolute inset-0 w-full h-full object-cover object-top" />
+                : <Illustration kind={selected.art} />}
               <button onClick={() => setSelected(null)} className="absolute right-4 top-4 w-11 h-11 rounded-full flex items-center justify-center text-white" style={{ background: 'rgba(0,0,0,.4)', border: '1px solid rgba(255,255,255,.3)' }} aria-label="Fermer la fenêtre" autoFocus><X size={20} /></button>
             </div>
             <div className="p-6 sm:p-8">
